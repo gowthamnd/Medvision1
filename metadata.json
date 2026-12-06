@@ -1,0 +1,6 @@
+{
+  "name": "MedVision AI - Neuro-Imaging & Medical Intelligence",
+  "description": "Two-stage brain MRI validation and 4-class tumor detection pipeline (Glioma, Meningioma, Pituitary Tumor, No Tumor) with Grad-CAM explainability, strict non-MRI rejection, and clinical AI explainability.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

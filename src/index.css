@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  
+  html {
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom scrollbar for analytics and medical panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* Tumor Localization Blinking Color Animations */
+@keyframes tumorColorBlinkMulti {
+  0%, 100% {
+    border-color: #ef4444;
+    box-shadow: 0 0 24px 6px rgba(239, 68, 68, 0.85), inset 0 0 16px rgba(239, 68, 68, 0.4);
+    background-color: rgba(239, 68, 68, 0.22);
+  }
+  33% {
+    border-color: #f59e0b;
+    box-shadow: 0 0 28px 8px rgba(245, 158, 11, 0.9), inset 0 0 18px rgba(245, 158, 11, 0.45);
+    background-color: rgba(245, 158, 11, 0.25);
+  }
+  66% {
+    border-color: #ec4899;
+    box-shadow: 0 0 26px 7px rgba(236, 72, 153, 0.85), inset 0 0 16px rgba(236, 72, 153, 0.4);
+    background-color: rgba(236, 72, 153, 0.22);
+  }
+}
+
+@keyframes tumorBlinkRed {
+  0%, 100% {
+    border-color: #ef4444;
+    box-shadow: 0 0 24px 6px rgba(239, 68, 68, 0.9), inset 0 0 15px rgba(239, 68, 68, 0.45);
+    background-color: rgba(239, 68, 68, 0.3);
+    opacity: 1;
+  }
+  50% {
+    border-color: #f87171;
+    box-shadow: 0 0 10px 2px rgba(239, 68, 68, 0.3), inset 0 0 6px rgba(239, 68, 68, 0.15);
+    background-color: rgba(239, 68, 68, 0.08);
+    opacity: 0.6;
+  }
+}
+
+@keyframes tumorBlinkAmber {
+  0%, 100% {
+    border-color: #f59e0b;
+    box-shadow: 0 0 24px 6px rgba(245, 158, 11, 0.9), inset 0 0 15px rgba(245, 158, 11, 0.45);
+    background-color: rgba(245, 158, 11, 0.3);
+    opacity: 1;
+  }
+  50% {
+    border-color: #fbbf24;
+    box-shadow: 0 0 10px 2px rgba(245, 158, 11, 0.3), inset 0 0 6px rgba(245, 158, 11, 0.15);
+    background-color: rgba(245, 158, 11, 0.08);
+    opacity: 0.6;
+  }
+}
+
+@keyframes tumorBlinkCyan {
+  0%, 100% {
+    border-color: #06b6d4;
+    box-shadow: 0 0 24px 6px rgba(6, 182, 212, 0.9), inset 0 0 15px rgba(6, 182, 212, 0.45);
+    background-color: rgba(6, 182, 212, 0.3);
+    opacity: 1;
+  }
+  50% {
+    border-color: #22d3ee;
+    box-shadow: 0 0 10px 2px rgba(6, 182, 212, 0.3), inset 0 0 6px rgba(6, 182, 212, 0.15);
+    background-color: rgba(6, 182, 212, 0.08);
+    opacity: 0.6;
+  }
+}
+
+@keyframes radarWave {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-tumor-multi {
+  animation: tumorColorBlinkMulti 1.4s infinite ease-in-out;
+}
+.animate-tumor-multi-fast {
+  animation: tumorColorBlinkMulti 0.7s infinite ease-in-out;
+}
+.animate-tumor-red {
+  animation: tumorBlinkRed 1.2s infinite ease-in-out;
+}
+.animate-tumor-amber {
+  animation: tumorBlinkAmber 1.2s infinite ease-in-out;
+}
+.animate-tumor-cyan {
+  animation: tumorBlinkCyan 1.2s infinite ease-in-out;
+}
+.animate-radar-wave {
+  animation: radarWave 1.8s infinite cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
